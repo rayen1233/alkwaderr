@@ -54,7 +54,7 @@ export default async function AboutPage() {
           <div className="relative">
             <div aria-hidden className="absolute -start-4 -top-4 h-full w-full rounded-[2.5rem] bg-gold-100" />
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem]">
-              <Image src="/images/about-team.jpg" alt="" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+              <Image src="/photos/about-team.jpg" alt="" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover object-[50%_12%]" />
             </div>
           </div>
           <div>

@@ -76,7 +76,7 @@ export function FieldsAccordion({ fields, explore }: { fields: Field[]; explore:
             } lg:basis-0`}
           >
             <Image
-              src={`/images/field-${f.key}.jpg`}
+              src={`/photos/field-${f.key}.jpg`}
               alt=""
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"

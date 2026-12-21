@@ -37,7 +37,7 @@ export default async function EmployersPage() {
           <div className="relative">
             <div aria-hidden className="absolute -end-4 -top-4 h-full w-full rounded-[2.5rem] bg-rose-100" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem]">
-              <Image src="/images/employers-call.jpg" alt="" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+              <Image src="/photos/employers-call.jpg" alt="" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
             </div>
           </div>
           <div>

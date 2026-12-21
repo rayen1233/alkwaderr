@@ -65,7 +65,7 @@ export async function Hero() {
         <div className="relative mx-auto h-[420px] w-full max-w-[520px] sm:h-[500px]">
           <figure className="absolute start-0 top-6 h-[78%] w-[58%] overflow-hidden rounded-[2rem] bg-rose-200 shadow-xl ring-8 ring-white">
             <Image
-              src="/images/hero-nurse.jpg"
+              src="/photos/hero-nurse.jpg"
               alt=""
               fill
               priority
@@ -78,7 +78,7 @@ export async function Hero() {
           </figure>
           <figure className="absolute end-0 bottom-0 h-[64%] w-[50%] overflow-hidden rounded-[2rem] bg-gold-100 shadow-xl ring-8 ring-white">
             <Image
-              src="/images/hero-engineer.jpg"
+              src="/photos/hero-engineer.jpg"
               alt=""
               fill
               sizes="(min-width: 1024px) 260px, 48vw"

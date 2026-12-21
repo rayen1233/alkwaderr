@@ -90,7 +90,7 @@ export async function AboutBlock() {
         <div className="relative">
           <div className="absolute -start-4 -top-4 h-full w-full rounded-[2.5rem] bg-gold-100" aria-hidden />
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem]">
-            <Image src="/images/about-team.jpg" alt="" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+            <Image src="/photos/about-team.jpg" alt="" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover object-[50%_12%]" />
           </div>
           <div className="absolute -bottom-6 end-6 rounded-2xl bg-white px-5 py-4 shadow-xl">
             <p className="font-display text-3xl font-semibold text-rose-500">
@@ -274,7 +274,7 @@ export async function Steps() {
       <div className={`${container} grid items-center gap-14 lg:grid-cols-[1fr_1.25fr]`}>
         <div className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem]">
-            <Image src="/images/steps-candidate.jpg" alt="" fill sizes="(min-width: 1024px) 500px, 100vw" className="object-cover" />
+            <Image src="/photos/steps-candidate.jpg" alt="" fill sizes="(min-width: 1024px) 500px, 100vw" className="object-cover" />
           </div>
           <div className="absolute -end-4 bottom-10 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl sm:-end-8">
             <span className="flex size-11 items-center justify-center rounded-full bg-rose-500 text-white">
@@ -340,7 +340,7 @@ export async function EmployersBlock() {
         </div>
         <div className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] lg:aspect-[4/5]">
-            <Image src="/images/employers-call.jpg" alt="" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+            <Image src="/photos/employers-call.jpg" alt="" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
           </div>
           <div className="absolute -start-4 top-10 flex items-center gap-3 rounded-2xl bg-navy-900 p-4 text-white shadow-xl sm:-start-8">
             <span className="flex size-10 items-center justify-center rounded-full bg-gold-500 text-navy-950">
