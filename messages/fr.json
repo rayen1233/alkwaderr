@@ -1,8 +1,8 @@
 {
   "meta": {
     "siteName": "Alkwader Recruitment",
-    "title": "Alkwader Recruitment — Recrutement de talents tunisiens pour le Golfe et l'international",
-    "description": "Agence tunisienne de recrutement international agréée. Plus de 2 000 candidats partis officiellement vers l'Arabie saoudite, le Golfe et l'Europe. Services gratuits pour les candidats."
+    "title": "Alkwader Recruitment — Recrutement de talents tunisiens pour le monde entier",
+    "description": "Agence tunisienne de recrutement international agréée. Plus de 2 000 candidats partis officiellement travailler à l'étranger. Services gratuits pour les candidats."
   },
   "nav": {
     "home": "Accueil",
@@ -23,10 +23,10 @@
     "location": "Grombalia, Tunisie"
   },
   "hero": {
-    "route": "Tunisie → Golfe",
+    "route": "Tunisie → le monde",
     "badge": "Agence agréée",
-    "title": "Les <em>talents</em> tunisiens au service des employeurs <em>du Golfe</em>",
-    "subtitle": "Nous accompagnons les professionnels tunisiens qualifiés de la candidature au départ, et aidons les employeurs d'Arabie saoudite et du Golfe à recruter des équipes fiables.",
+    "title": "Les <em>talents</em> tunisiens au service des employeurs <em>du monde entier</em>",
+    "subtitle": "Nous accompagnons les professionnels tunisiens qualifiés de la candidature au départ, et aidons les employeurs du Golfe, d'Europe, d'Afrique et d'ailleurs à recruter des équipes fiables.",
     "ctaJobs": "Trouver un emploi",
     "ctaHire": "Recruter des talents tunisiens",
     "free": "100 % gratuit pour les candidats",
@@ -71,8 +71,8 @@
         "text": "Un conseiller suit votre dossier et répond à vos questions."
       },
       {
-        "title": "Spécialistes du Golfe",
-        "text": "Plus de 5 ans de recrutement vers l'Arabie saoudite et le Golfe."
+        "title": "Recrutement à l'international",
+        "text": "Plus de 5 ans de recrutement vers le Golfe, l'Europe, l'Afrique et au-delà."
       },
       {
         "title": "Postuler en quelques minutes",
@@ -82,7 +82,7 @@
   },
   "about": {
     "eyebrow": "Qui sommes-nous",
-    "title": "Le partenaire de recrutement qui <em>comprend</em> la Tunisie et le Golfe",
+    "title": "Le partenaire de recrutement qui <em>relie</em> la Tunisie au monde",
     "text": "Alkwader Recruitment est une agence tunisienne agréée de recrutement à l'étranger. Nous faisons le lien entre les candidats qualifiés et les employeurs, dans un cadre légal qui protège les droits de chacun, jusqu'à l'obtention du visa et la date de départ.",
     "points": [
       "Agence agréée en Tunisie",
@@ -91,7 +91,7 @@
       "Suivi jusqu'au visa"
     ],
     "cta": "En savoir plus",
-    "badge": "Tunisie → Golfe",
+    "badge": "Tunisie → le monde",
     "years": "+5 ans",
     "yearsLabel": "d'expérience"
   },
@@ -202,7 +202,7 @@
     "items": [
       {
         "title": "Recrutement international",
-        "text": "Recherche de profils tunisiens qualifiés pour les employeurs du Golfe et d'ailleurs."
+        "text": "Recherche de profils tunisiens qualifiés pour les employeurs du monde entier."
       },
       {
         "title": "Sourcing et présélection",
@@ -337,7 +337,7 @@
     ]
   },
   "cta": {
-    "title": "Prêt à recruter des <em>talents tunisiens</em>, ou à démarrer votre carrière dans le Golfe ?",
+    "title": "Prêt à recruter des <em>talents tunisiens</em>, ou à démarrer votre carrière à l'étranger ?",
     "request": "Demander des candidats",
     "findJob": "Trouver un emploi"
   },
@@ -353,7 +353,7 @@
     "mapTitle": "Carte de l'agence Alkwader à Grombalia"
   },
   "footer": {
-    "about": "Alkwader Recruitment est une agence tunisienne de recrutement international agréée qui relie les talents tunisiens aux employeurs du Golfe et d'ailleurs.",
+    "about": "Alkwader Recruitment est une agence tunisienne de recrutement international agréée qui relie les talents tunisiens aux employeurs du monde entier.",
     "links": "Liens utiles",
     "candidates": "Candidats",
     "employers": "Employeurs",
@@ -376,11 +376,6 @@
     "terms": "Conditions d'utilisation",
     "rights": "Tous droits réservés."
   },
-  "soon": {
-    "title": "Page en préparation",
-    "text": "Cette section du nouveau site est en cours de construction.",
-    "back": "Retour à l'accueil"
-  },
   "categories": {
     "health": "Santé",
     "engineering": "Ingénierie",
@@ -395,7 +390,7 @@
   "jobsPage": {
     "eyebrow": "Offres d'emploi",
     "title": "Trouvez votre <em>prochain poste</em> à l'étranger",
-    "subtitle": "Des offres vérifiées par l'agence, pour l'Arabie saoudite, le Golfe et ailleurs. Postuler est gratuit.",
+    "subtitle": "Des offres vérifiées par l'agence, dans le Golfe, en Europe, en Afrique et ailleurs. Postuler est gratuit.",
     "results": "{count, plural, =0 {Aucune offre} one {# offre} other {# offres}}",
     "reset": "Effacer les filtres",
     "emptyTitle": "Aucune offre ne correspond à votre recherche",
@@ -463,7 +458,7 @@
     "skillsPlaceholder": "Ex. : anglais courant, permis de conduire, spécialités…",
     "cv": "Votre CV",
     "cvHelp": "PDF, Word, JPG ou PNG, 5 Mo maximum.",
-    "consent": "J'accepte que Alkwader Recruitment conserve mes données et mon CV pour traiter ma candidature et me proposer des offres, pendant 24 mois au maximum. Voir la <link>politique de confidentialité</link>.",
+    "consent": "J'accepte qu'Alkwader Recruitment conserve mes données et mon CV pendant 24 mois au maximum pour étudier ma candidature, me proposer des offres et présenter mon profil aux employeurs concernés, y compris à l'étranger. Voir la <link>politique de confidentialité</link>.",
     "submit": "Envoyer ma candidature",
     "sending": "Envoi en cours…",
     "required": "champ obligatoire",
@@ -485,5 +480,346 @@
       "jobClosed": "Cette offre n'est plus disponible.",
       "server": "L'envoi a échoué. Réessayez dans un instant ou contactez-nous par WhatsApp."
     }
+  },
+  "pageAbout": {
+    "eyebrow": "À propos",
+    "title": "Une agence tunisienne qui ouvre <em>des portes</em> dans le monde",
+    "subtitle": "Depuis plus de 5 ans, nous accompagnons les talents tunisiens vers des emplois légaux et sûrs à l'étranger.",
+    "ctaJobs": "Voir les offres",
+    "ctaEmployers": "Vous recrutez ?",
+    "numbers": [
+      {
+        "value": "+5 ans",
+        "label": "d'expérience"
+      },
+      {
+        "value": "+2 000",
+        "label": "candidats partis officiellement"
+      },
+      {
+        "value": "Des centaines",
+        "label": "d'employeurs clients"
+      },
+      {
+        "value": "3 langues",
+        "label": "arabe, français, anglais"
+      }
+    ],
+    "storyEyebrow": "Notre histoire",
+    "storyTitle": "Relier les <em>talents</em> tunisiens aux bons employeurs",
+    "story": [
+      "Alkwader Recruitment est une agence tunisienne de recrutement à l'étranger, installée à Grombalia et agréée en Tunisie.",
+      "Notre rôle : faire le lien entre des professionnels tunisiens qualifiés et des employeurs à l'étranger, dans un cadre légal qui protège les droits de chacun, de la candidature jusqu'au visa et au départ.",
+      "En plus de 5 ans, des centaines d'employeurs nous ont fait confiance et plus de 2 000 candidats sont partis travailler à l'étranger par notre intermédiaire, en toute légalité."
+    ],
+    "valuesEyebrow": "Nos engagements",
+    "valuesTitle": "Ce qui guide <em>notre travail</em>",
+    "values": [
+      {
+        "title": "Légalité",
+        "text": "Une agence agréée, des contrats et des visas en règle. Aucun départ hors du cadre légal."
+      },
+      {
+        "title": "Transparence",
+        "text": "Poste, salaire et conditions de vie expliqués clairement avant toute décision."
+      },
+      {
+        "title": "Accompagnement humain",
+        "text": "Un conseiller suit votre dossier et répond à vos questions, du début à la fin."
+      },
+      {
+        "title": "Gratuit pour les candidats",
+        "text": "Postuler et être accompagné par l'agence ne coûte rien aux candidats."
+      }
+    ]
+  },
+  "pageEmployers": {
+    "eyebrow": "Employeurs",
+    "title": "Recrutez des talents tunisiens <em>qualifiés</em>, en toute sérénité",
+    "subtitle": "Dites-nous qui vous cherchez : nous trouvons, évaluons et accompagnons les candidats jusqu'à leur arrivée.",
+    "ctaRequest": "Demander des candidats",
+    "ctaProcess": "Comment ça marche",
+    "whyEyebrow": "Pourquoi la Tunisie",
+    "whyTitle": "Des professionnels <em>prêts</em> à s'engager",
+    "why": [
+      {
+        "title": "Profils qualifiés",
+        "text": "Diplômes reconnus et expérience vérifiée par l'agence avant chaque présentation."
+      },
+      {
+        "title": "Multilingues",
+        "text": "Arabe et français, souvent anglais : une intégration plus simple dans vos équipes."
+      },
+      {
+        "title": "Cadre légal",
+        "text": "Contrats, documents et visas traités dans le respect des lois des deux pays."
+      },
+      {
+        "title": "Un seul interlocuteur",
+        "text": "Un conseiller dédié suit votre demande, de la première réunion à l'arrivée."
+      }
+    ],
+    "processEyebrow": "Déroulement",
+    "processTitle": "Cinq étapes, <em>de votre demande</em> à l'arrivée",
+    "process": [
+      {
+        "title": "Votre demande",
+        "text": "Postes, nombre de personnes, conditions et calendrier."
+      },
+      {
+        "title": "Recherche et présélection",
+        "text": "Nous étudions les dossiers et retenons les profils adaptés."
+      },
+      {
+        "title": "Entretiens et tests",
+        "text": "Évaluation écrite et orale des compétences et des langues."
+      },
+      {
+        "title": "Votre sélection",
+        "text": "Entretiens finaux avec vous, à distance ou sur place."
+      },
+      {
+        "title": "Visa, départ et suivi",
+        "text": "Démarches administratives et suivi jusqu'à l'arrivée."
+      }
+    ],
+    "sectorsEyebrow": "Secteurs",
+    "sectorsTitle": "Des talents pour <em>vos métiers</em>",
+    "sectorsText": "Votre métier n'est pas dans la liste ? Décrivez-le dans votre demande : nous vous dirons si nous pouvons vous aider.",
+    "requestEyebrow": "Demande de candidats",
+    "requestTitle": "Parlez-nous de <em>votre besoin</em>",
+    "requestText": "Remplissez ce formulaire : un conseiller vous recontacte pour préciser votre demande et vous proposer une démarche adaptée.",
+    "portalTitle": "Espace employeur : bientôt disponible",
+    "portalText": "Vous pourrez bientôt suivre vos demandes depuis votre compte en ligne. En attendant, nous vous tenons informé par e-mail et par téléphone."
+  },
+  "pageContact": {
+    "eyebrow": "Contact",
+    "title": "Parlons de votre <em>projet</em>",
+    "subtitle": "Une question sur une offre, votre dossier ou un recrutement ? Écrivez-nous, appelez-nous ou passez à l'agence.",
+    "quickTitle": "Nous joindre directement",
+    "whatsappText": "Le plus rapide pour une question",
+    "callTitle": "Téléphone",
+    "callText": "Aux heures d'ouverture de l'agence",
+    "emailTitle": "E-mail",
+    "emailText": "Pour envoyer des documents",
+    "formTitle": "Envoyer un message"
+  },
+  "contactForm": {
+    "fullName": "Nom et prénom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "company": "Société",
+    "country": "Pays",
+    "countryPlaceholder": "Arabie saoudite, Qatar, France…",
+    "message": "Votre message",
+    "messagePlaceholder": "Comment pouvons-nous vous aider ?",
+    "needs": "Votre besoin",
+    "needsPlaceholder": "Postes recherchés, nombre de personnes, ville, date d'arrivée souhaitée, conditions proposées…",
+    "optional": "facultatif",
+    "privacy": "Nous utilisons vos coordonnées uniquement pour vous répondre. Voir la <link>politique de confidentialité</link>.",
+    "submit": "Envoyer le message",
+    "submitEmployer": "Envoyer ma demande",
+    "sending": "Envoi en cours…",
+    "successTitle": "Message envoyé",
+    "successText": "Merci ! Nous avons bien reçu votre message et vous répondrons dès que possible.",
+    "successEmployer": "Merci ! Nous avons bien reçu votre demande. Un conseiller vous contactera pour en parler.",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Adresse e-mail invalide.",
+      "phone": "Numéro de téléphone invalide.",
+      "tooLong": "Texte trop long.",
+      "form": "Certains champs sont à corriger.",
+      "notConfigured": "Le formulaire n'est pas encore ouvert. Contactez-nous par WhatsApp ou par e-mail en attendant.",
+      "server": "L'envoi a échoué. Réessayez dans un instant ou contactez-nous par WhatsApp."
+    }
+  },
+  "pageGuide": {
+    "eyebrow": "Guide du candidat",
+    "title": "Partir travailler à l'étranger, <em>étape par étape</em>",
+    "subtitle": "Tout ce qu'il faut savoir pour préparer votre dossier, réussir vos entretiens et partir en toute sécurité.",
+    "ctaJobs": "Voir les offres",
+    "ctaApply": "Candidature spontanée",
+    "docsEyebrow": "Votre dossier",
+    "docsTitle": "Les documents <em>à préparer</em>",
+    "docsNote": "La liste exacte dépend du pays et du poste : votre conseiller vous la donnera. Commencez par ces documents, ils sont presque toujours demandés.",
+    "docs": [
+      "Passeport valide (vérifiez sa date d'expiration)",
+      "CV à jour, en arabe et en anglais ou en français",
+      "Copies des diplômes et des relevés de notes",
+      "Attestations de travail de vos anciens employeurs",
+      "Photos d'identité récentes",
+      "Extrait de casier judiciaire (bulletin n° 3), souvent demandé pour le visa"
+    ],
+    "tipsEyebrow": "Conseils",
+    "tipsTitle": "Mettez toutes les chances <em>de votre côté</em>",
+    "cvTitle": "Un CV qui donne envie",
+    "cvTips": [
+      "Deux pages au maximum, claires et faciles à lire.",
+      "Vos expériences de la plus récente à la plus ancienne, avec les dates.",
+      "Les tâches précises et les équipements que vous maîtrisez.",
+      "Vos langues avec votre vrai niveau.",
+      "Un numéro WhatsApp et un e-mail que vous consultez souvent."
+    ],
+    "interviewTitle": "Réussir l'entretien",
+    "interviewTips": [
+      "Relisez l'offre et préparez des exemples concrets de votre travail.",
+      "Pour un entretien en ligne : bonne connexion, endroit calme, tenue soignée.",
+      "Répondez honnêtement sur votre expérience et votre niveau de langue.",
+      "Posez vos questions sur le salaire, le logement et les horaires.",
+      "Ayez vos diplômes et votre passeport à portée de main."
+    ],
+    "scamTitle": "Attention aux arnaques",
+    "scamText": "De faux recruteurs promettent des emplois à l'étranger contre de l'argent. Protégez-vous :",
+    "scamPoints": [
+      "Ne payez jamais pour postuler : chez Alkwader, la candidature est gratuite.",
+      "Méfiez-vous des promesses de visa garanti ou de salaire trop beau.",
+      "Ne confiez pas l'original de votre passeport à un inconnu.",
+      "Vérifiez toujours qu'une offre au nom d'Alkwader vient de nos contacts officiels."
+    ],
+    "scamOfficial": "Nos seuls contacts officiels :"
+  },
+  "legal": {
+    "eyebrow": "Informations légales",
+    "contents": "Sommaire",
+    "updated": "Dernière mise à jour : {date}"
+  },
+  "privacyPage": {
+    "title": "Politique de <em>confidentialité</em>",
+    "intro": "Comment Alkwader Recruitment collecte, utilise et protège vos données personnelles, notamment votre CV.",
+    "updated": "2026-12-22",
+    "sections": [
+      {
+        "title": "Qui est responsable de vos données",
+        "paragraphs": [
+          "Le responsable du traitement est Alkwader Recruitment, agence tunisienne de recrutement international, Rue 8 Janvier 1952, Immeuble 5, Bureau 4, Grombalia 8030, Tunisie.",
+          "Pour toute question sur vos données : contact@alkwader.com."
+        ]
+      },
+      {
+        "title": "Les données que nous collectons",
+        "paragraphs": [
+          "Quand vous postulez : nom et prénom, e-mail, téléphone, gouvernorat, métier, années d'expérience, niveau d'études, compétences et langues, votre CV et, le cas échéant, l'offre visée.",
+          "Quand vous nous écrivez : nom, e-mail, téléphone, société et pays pour les employeurs, et le contenu de votre message.",
+          "Quand vous visitez le site : un cookie technique peut mémoriser la langue choisie, et notre hébergeur conserve des journaux techniques (adresse IP, date, page demandée) pour la sécurité. Nous n'utilisons aucun cookie publicitaire ni de mesure d'audience."
+        ]
+      },
+      {
+        "title": "Pourquoi nous les utilisons",
+        "paragraphs": [
+          "- Étudier votre candidature et vous contacter.",
+          "- Vous proposer des offres qui correspondent à votre profil.",
+          "- Présenter votre profil aux employeurs concernés par un poste.",
+          "- Répondre à vos messages et aux demandes des employeurs.",
+          "- Assurer la sécurité du site et prévenir les abus."
+        ]
+      },
+      {
+        "title": "Sur quelle base",
+        "paragraphs": [
+          "Nous traitons vos données avec votre consentement, que vous donnez en cochant la case du formulaire de candidature ou en nous envoyant un message. Vous pouvez retirer ce consentement à tout moment."
+        ]
+      },
+      {
+        "title": "Qui peut y accéder",
+        "paragraphs": [
+          "- L'équipe de l'agence, uniquement pour traiter votre dossier.",
+          "- Les employeurs concernés par un poste qui vous correspond. Certains sont situés hors de Tunisie (pays du Golfe, Europe, Afrique…) : votre profil peut donc être transmis à l'étranger, uniquement dans le but de votre recrutement.",
+          "- Nos prestataires techniques, qui hébergent le site (Vercel) et la base de données et les fichiers (Supabase). Ils n'utilisent pas vos données pour leur propre compte.",
+          "Nous ne vendons jamais vos données."
+        ]
+      },
+      {
+        "title": "Combien de temps nous les gardons",
+        "paragraphs": [
+          "Les candidatures et les CV sont conservés 24 mois au maximum, puis supprimés. Les messages envoyés par le formulaire de contact sont conservés le temps de les traiter, et 24 mois au maximum.",
+          "Vous pouvez demander leur suppression plus tôt à tout moment."
+        ]
+      },
+      {
+        "title": "Comment nous les protégeons",
+        "paragraphs": [
+          "Les CV sont stockés dans un espace privé, accessible seulement à l'équipe de l'agence au moyen de liens temporaires. Les échanges avec le site sont chiffrés (HTTPS) et l'accès à l'administration est protégé par mot de passe."
+        ]
+      },
+      {
+        "title": "Vos droits",
+        "paragraphs": [
+          "Conformément à la loi organique n° 2004-63 du 27 juillet 2004 sur la protection des données à caractère personnel, vous pouvez accéder à vos données, les faire corriger, vous opposer à leur traitement, retirer votre consentement et demander leur suppression.",
+          "Écrivez-nous à contact@alkwader.com en précisant votre nom et votre demande. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'Instance nationale de protection des données personnelles (INPDP)."
+        ]
+      },
+      {
+        "title": "Modifications",
+        "paragraphs": [
+          "Nous pouvons mettre à jour cette politique. La date de dernière mise à jour est indiquée en haut de la page."
+        ]
+      }
+    ]
+  },
+  "termsPage": {
+    "title": "Conditions <em>d'utilisation</em>",
+    "intro": "Les règles d'utilisation du site d'Alkwader Recruitment, pour les candidats comme pour les employeurs.",
+    "updated": "2026-12-22",
+    "sections": [
+      {
+        "title": "Le site",
+        "paragraphs": [
+          "Le site alkwader.com est édité par Alkwader Recruitment, agence tunisienne de recrutement international, Rue 8 Janvier 1952, Immeuble 5, Bureau 4, Grombalia 8030, Tunisie. Contact : contact@alkwader.com.",
+          "En utilisant le site, vous acceptez les présentes conditions."
+        ]
+      },
+      {
+        "title": "Gratuité pour les candidats",
+        "paragraphs": [
+          "Postuler sur ce site est gratuit. L'agence ne demande pas d'argent aux candidats pour étudier leur dossier ou leur proposer un poste.",
+          "Si quelqu'un vous demande de payer au nom d'Alkwader Recruitment, ne payez pas et contactez-nous."
+        ]
+      },
+      {
+        "title": "Les offres d'emploi",
+        "paragraphs": [
+          "Les offres sont publiées pour le compte d'employeurs. Les informations (salaire, avantages, conditions) sont données à titre indicatif et peuvent évoluer ; seules comptent les conditions du contrat signé avec l'employeur.",
+          "Envoyer une candidature ne garantit pas une embauche : la décision finale appartient à l'employeur."
+        ]
+      },
+      {
+        "title": "Vos engagements",
+        "paragraphs": [
+          "- Donner des informations exactes et des documents authentiques.",
+          "- Ne pas envoyer de fichiers dangereux, de messages abusifs ou de contenus qui ne vous appartiennent pas.",
+          "- Ne pas tenter d'accéder aux parties protégées du site sans autorisation."
+        ]
+      },
+      {
+        "title": "Propriété intellectuelle",
+        "paragraphs": [
+          "Les textes, le logo et la présentation du site appartiennent à Alkwader Recruitment. Toute reproduction sans autorisation est interdite. Certaines photos d'illustration proviennent de banques d'images libres de droits."
+        ]
+      },
+      {
+        "title": "Responsabilité",
+        "paragraphs": [
+          "Nous faisons de notre mieux pour que les informations du site soient exactes et à jour, sans pouvoir garantir l'absence d'erreur ou d'interruption. Les liens vers d'autres sites sont fournis pour votre commodité ; nous ne sommes pas responsables de leur contenu."
+        ]
+      },
+      {
+        "title": "Données personnelles",
+        "paragraphs": [
+          "Le traitement de vos données est décrit dans notre politique de confidentialité."
+        ]
+      },
+      {
+        "title": "Droit applicable",
+        "paragraphs": [
+          "Ces conditions sont régies par le droit tunisien. En cas de litige, une solution amiable sera recherchée avant toute action devant les tribunaux tunisiens compétents."
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Cette page est introuvable",
+    "text": "L'adresse est peut-être erronée, ou la page a été déplacée. Revenez à l'accueil ou consultez nos offres.",
+    "home": "Retour à l'accueil",
+    "jobs": "Voir les offres"
   }
 }

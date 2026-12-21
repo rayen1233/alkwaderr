@@ -324,14 +324,14 @@ export async function EmployersBlock() {
           <EmployerTabs tabs={tabs} />
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/employers"
+              href="/employers#request"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-rose-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-rose-600"
             >
               {t("ctaRequest")}
               <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
             </Link>
             <Link
-              href="/employers"
+              href="/employers#portal"
               className="inline-flex items-center justify-center rounded-full border-2 border-navy-900 px-6 py-3 font-semibold text-navy-900 transition-colors hover:bg-navy-900 hover:text-white"
             >
               {t("ctaPortal")}
@@ -437,7 +437,7 @@ export async function FinalCta() {
         <RichTitle k="cta.title" gold className="relative mx-auto max-w-3xl text-3xl leading-tight font-semibold sm:text-5xl sm:leading-tight" />
         <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
-            href="/employers"
+            href="/employers#request"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-rose-500 px-7 py-3.5 font-semibold whitespace-nowrap text-white transition-colors hover:bg-rose-600"
           >
             {t("request")}

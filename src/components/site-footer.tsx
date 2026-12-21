@@ -12,7 +12,7 @@ const socials = [
 ];
 
 const candidateHrefs = ["/jobs", "/apply", "/guide", "/#faq"];
-const employerHrefs = ["/employers", "/employers", "/employers"];
+const employerHrefs = ["/employers", "/employers#request", "/employers#portal"];
 
 export async function SiteFooter() {
   const t = await getTranslations();
