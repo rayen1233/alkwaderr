@@ -1,0 +1,489 @@
+{
+  "meta": {
+    "siteName": "Alkwader Recruitment",
+    "title": "Alkwader Recruitment — Hiring Tunisian talent for the Gulf and beyond",
+    "description": "Licensed Tunisian international recruitment agency. Over 2,000 candidates officially placed in Saudi Arabia, the Gulf and Europe. Free for candidates."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "jobs": "Job opportunities",
+    "services": "Services",
+    "process": "Recruitment process",
+    "employers": "For employers",
+    "guide": "Candidate guide",
+    "contact": "Contact",
+    "menu": "Menu",
+    "findJob": "Find a job",
+    "hire": "Hire talent",
+    "apply": "Apply"
+  },
+  "topbar": {
+    "hours": "Mon–Fri 8am–5pm · Sat 8am–1pm",
+    "location": "Grombalia, Tunisia"
+  },
+  "hero": {
+    "route": "Tunisia → Gulf",
+    "badge": "Licensed agency",
+    "title": "Tunisian <em>talent</em> for the Gulf's <em>growing</em> employers",
+    "subtitle": "We guide qualified Tunisian professionals from application to departure, and help employers in Saudi Arabia and the Gulf build reliable teams.",
+    "ctaJobs": "Find a job",
+    "ctaHire": "Hire Tunisian talent",
+    "free": "100% free for candidates",
+    "placed": "2,000+",
+    "placedLabel": "candidates officially placed",
+    "photo1": "Healthcare · Saudi Arabia",
+    "photo2": "Engineering · Qatar"
+  },
+  "search": {
+    "keyword": "Job title",
+    "keywordPlaceholder": "Nurse, electrician, teacher…",
+    "sector": "Sector",
+    "sectorAll": "All sectors",
+    "country": "Country",
+    "countryAll": "All countries",
+    "submit": "Search jobs"
+  },
+  "ribbon": {
+    "lead": "Recruiting qualified Tunisian talent in",
+    "items": [
+      "Healthcare",
+      "Engineering",
+      "Construction",
+      "Hospitality",
+      "Education",
+      "Sports & fitness",
+      "Hair & beauty",
+      "Technical services"
+    ]
+  },
+  "human": {
+    "eyebrow": "Why Alkwader",
+    "title": "Recruitment with a <em>human</em> touch",
+    "text": "Behind every file there is a person and a life plan. We take the time to get to know every candidate and every employer.",
+    "items": [
+      {
+        "title": "Verified, screened profiles",
+        "text": "Qualifications, experience and languages checked before anything is shared."
+      },
+      {
+        "title": "A person, not a portal",
+        "text": "A dedicated advisor follows your file and answers your questions."
+      },
+      {
+        "title": "Gulf-focused recruitment",
+        "text": "Over 5 years recruiting for Saudi Arabia and the Gulf."
+      },
+      {
+        "title": "Apply in minutes",
+        "text": "No account needed: your CV and contact details are enough."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "Who we are",
+    "title": "The recruitment partner that <em>understands</em> both Tunisia and the Gulf",
+    "text": "Alkwader Recruitment is a licensed Tunisian agency for recruitment abroad. We connect qualified candidates with employers through a legal framework that protects everyone's rights, all the way to the visa and departure date.",
+    "points": [
+      "Licensed agency in Tunisia",
+      "Free for candidates",
+      "Training, mainly in languages",
+      "Support through to visa"
+    ],
+    "cta": "Learn more",
+    "badge": "Tunisia → Gulf",
+    "years": "5+ years",
+    "yearsLabel": "of experience"
+  },
+  "jobs": {
+    "eyebrow": "Job opportunities",
+    "title": "Jobs open for <em>Tunisian</em> professionals",
+    "all": "All",
+    "sample": "Sample",
+    "sampleNote": "Sample listings: the agency's real jobs will appear here as soon as they are published.",
+    "apply": "Apply now",
+    "spontaneous": "Open application",
+    "viewAll": "View all opportunities"
+  },
+  "fields": {
+    "eyebrow": "Our sectors",
+    "title": "Find your field, <em>see</em> what's open",
+    "text": "We recruit in the professions where Tunisian skills are most in demand.",
+    "explore": "See jobs",
+    "items": [
+      {
+        "key": "health",
+        "title": "Healthcare",
+        "text": "Nurses, doctors, lab and radiology technicians for hospitals and clinics."
+      },
+      {
+        "key": "engineering",
+        "title": "Engineering",
+        "text": "Electrical, civil and mechanical engineers for industrial and construction projects."
+      },
+      {
+        "key": "hospitality",
+        "title": "Hospitality",
+        "text": "Chefs, cooks, waiters and hotel and restaurant teams."
+      },
+      {
+        "key": "teaching",
+        "title": "Education",
+        "text": "Teachers and university lecturers in every subject."
+      },
+      {
+        "key": "fitness",
+        "title": "Sports & fitness",
+        "text": "Fitness coaches, personal trainers and gym and sports centre managers."
+      },
+      {
+        "key": "beauty",
+        "title": "Hair & beauty",
+        "text": "Hairdressers, barbers and beauticians for salons and beauty centres."
+      },
+      {
+        "key": "technical",
+        "title": "Technical trades",
+        "text": "Electricians, HVAC technicians, plumbers and maintenance staff."
+      }
+    ]
+  },
+  "destinations": {
+    "title": "Where our candidates <em>go to work</em>",
+    "text": "Saudi Arabia and the Gulf, as well as Congo and Central Africa, Europe, Libya and Canada.",
+    "items": [
+      {
+        "code": "SA",
+        "country": "Saudi Arabia",
+        "cities": "Riyadh · Jeddah · Dammam"
+      },
+      {
+        "code": "AE",
+        "country": "United Arab Emirates",
+        "cities": "Dubai · Abu Dhabi"
+      },
+      {
+        "code": "QA",
+        "country": "Qatar",
+        "cities": "Doha"
+      },
+      {
+        "code": "KW",
+        "country": "Kuwait",
+        "cities": "Kuwait City"
+      },
+      {
+        "code": "OM",
+        "country": "Oman",
+        "cities": "Muscat"
+      },
+      {
+        "code": "BH",
+        "country": "Bahrain",
+        "cities": "Manama"
+      },
+      {
+        "code": "CG",
+        "country": "Congo",
+        "cities": "Central Africa"
+      },
+      {
+        "code": "EU",
+        "country": "Europe",
+        "cities": "Germany · France"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Our services",
+    "title": "Recruitment, <em>handled</em> end to end",
+    "text": "Complete support for employers and candidates alike.",
+    "more": "Read more",
+    "items": [
+      {
+        "title": "International recruitment",
+        "text": "Sourcing qualified Tunisian profiles for employers in the Gulf and beyond."
+      },
+      {
+        "title": "Sourcing & screening",
+        "text": "CV review plus written and oral interviews to select the best candidates."
+      },
+      {
+        "title": "Recruitment consulting",
+        "text": "Help defining roles, skills and conditions that fit the market."
+      },
+      {
+        "title": "Employer support",
+        "text": "One point of contact following every request through to hiring."
+      },
+      {
+        "title": "Candidate guidance",
+        "text": "Advice on CVs, languages, interviews and life in the host country."
+      },
+      {
+        "title": "Follow-up to arrival",
+        "text": "Paperwork, consulates, visa and travel arrangements."
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "Recruitment process",
+    "title": "Six clear steps, <em>one</em> person following your file",
+    "text": "From your application to your departure, an advisor is with you at every step.",
+    "card": "File in progress",
+    "cardLabel": "followed by your Alkwader advisor",
+    "items": [
+      {
+        "title": "Submit your application",
+        "text": "Up-to-date CV in Arabic and English."
+      },
+      {
+        "title": "File review",
+        "text": "Qualifications, experience and languages."
+      },
+      {
+        "title": "First interview",
+        "text": "Your profile and open positions."
+      },
+      {
+        "title": "Job selection",
+        "text": "Salary, location and living conditions."
+      },
+      {
+        "title": "Employer interview",
+        "text": "In person or by video call."
+      },
+      {
+        "title": "Visa & departure",
+        "text": "Paperwork through to your travel date."
+      }
+    ]
+  },
+  "employers": {
+    "eyebrow": "For employers",
+    "title": "Your trusted <em>Tunisian</em> recruitment partner",
+    "tabs": [
+      {
+        "label": "Why Tunisian talent",
+        "text": "Well-trained, multilingual professionals used to international standards.",
+        "points": [
+          "Strong education and recognised degrees",
+          "Arabic, French and often English",
+          "Cultural proximity with the Gulf",
+          "Highly motivated to work abroad"
+        ]
+      },
+      {
+        "label": "How we work",
+        "text": "We start from your actual need and present candidates who have already been assessed.",
+        "points": [
+          "Analysis of your request",
+          "Sourcing and shortlisting",
+          "Written and oral interviews",
+          "Final interviews arranged for you"
+        ]
+      },
+      {
+        "label": "What you receive",
+        "text": "Complete files and clear follow-up, from request to the candidate's arrival.",
+        "points": [
+          "Verified, shortlisted CVs",
+          "Online tracking of every request",
+          "Visa paperwork handled",
+          "A dedicated point of contact"
+        ]
+      }
+    ],
+    "ctaRequest": "Request candidates",
+    "ctaPortal": "Employer portal",
+    "badge": "Shortlisted",
+    "badgeLabel": "Profile verified by the agency"
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "Trusted by <em>the people</em> we place",
+    "placeholder": "Placeholder: add real testimonials from candidates or employers here, with their written consent.",
+    "devOnly": "Visible in development only"
+  },
+  "faq": {
+    "title": "Questions, <em>answered</em> plainly",
+    "text": "Can't find your answer? Message us — we reply within 24 hours.",
+    "whatsapp": "Chat on WhatsApp",
+    "items": [
+      {
+        "q": "Do candidates pay for your services?",
+        "a": "No. All our services are free for candidates, in line with Tunisian law. Our fees are paid by employers only."
+      },
+      {
+        "q": "Do I need an account to apply?",
+        "a": "No. You apply directly to a job with your contact details and CV, without signing up."
+      },
+      {
+        "q": "How long does the process take?",
+        "a": "It depends on the role and the country, but it usually takes 2 to 6 months from application to departure."
+      },
+      {
+        "q": "Which documents should I prepare?",
+        "a": "An up-to-date CV, a valid passport, your degrees, employment certificates, a medical certificate and a criminal record extract."
+      },
+      {
+        "q": "Which countries do you work with?",
+        "a": "Mainly Saudi Arabia and the Gulf (UAE, Qatar, Kuwait, Bahrain, Oman), as well as Congo and Central Africa, Europe (Germany, France), Libya and Canada."
+      },
+      {
+        "q": "How can an employer request candidates?",
+        "a": "By creating an employer account on the website, or by contacting us directly by email, phone or WhatsApp."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to hire <em>Tunisian talent</em> — or start your career in the Gulf?",
+    "request": "Request candidates",
+    "findJob": "Find a job"
+  },
+  "office": {
+    "eyebrow": "Contact",
+    "title": "Visit our office <em>in Grombalia</em>",
+    "address": "Address",
+    "hours": "Opening hours",
+    "phone": "Phone",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "directions": "Get directions",
+    "mapTitle": "Map of the Alkwader office in Grombalia"
+  },
+  "footer": {
+    "about": "Alkwader Recruitment is a licensed Tunisian international recruitment agency connecting Tunisian talent with employers in the Gulf and beyond.",
+    "links": "Quick links",
+    "candidates": "Candidates",
+    "employers": "Employers",
+    "contact": "Get in touch",
+    "follow": "Follow us",
+    "candidateLinks": [
+      "Job opportunities",
+      "Apply",
+      "Candidate guide",
+      "FAQ"
+    ],
+    "employerLinks": [
+      "Why Tunisian talent",
+      "Request candidates",
+      "Employer portal"
+    ],
+    "address": "8 January 1952 Street, Building 5, Office 4, Grombalia 8030, Tunisia",
+    "hours": "Mon–Fri 8am–5pm · Sat 8am–1pm",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "rights": "All rights reserved."
+  },
+  "soon": {
+    "title": "Coming soon",
+    "text": "This section of the new website is under construction.",
+    "back": "Back to home"
+  },
+  "categories": {
+    "health": "Healthcare",
+    "engineering": "Engineering",
+    "hospitality": "Hospitality",
+    "teaching": "Education",
+    "fitness": "Sports & fitness",
+    "beauty": "Hair & beauty",
+    "technical": "Technical trades",
+    "accounting": "Accounting & finance",
+    "other": "Other"
+  },
+  "jobsPage": {
+    "eyebrow": "Job opportunities",
+    "title": "Find your <em>next job</em> abroad",
+    "subtitle": "Jobs verified by the agency, in Saudi Arabia, the Gulf and beyond. Applying is free.",
+    "results": "{count, plural, =0 {No jobs} one {# job} other {# jobs}}",
+    "reset": "Clear filters",
+    "emptyTitle": "No jobs match your search",
+    "emptyText": "Try other words or another country. You can also send an open application: we will contact you as soon as a job matches your profile.",
+    "spontaneousTitle": "Can't find your job?",
+    "spontaneousText": "Send us your CV: we will contact you as soon as a job matches your profile.",
+    "spontaneousCta": "Open application",
+    "loading": "Loading jobs…"
+  },
+  "job": {
+    "back": "All jobs",
+    "apply": "Apply",
+    "positions": "{count, plural, one {# position} other {# positions}}",
+    "experience": "{years, plural, =0 {Beginners welcome} one {At least # year of experience} other {At least # years of experience}}",
+    "contract": "Contract",
+    "salary": "Salary",
+    "deadline": "Deadline",
+    "location": "Location",
+    "employer": "Employer",
+    "confidential": "Confidential",
+    "description": "The job",
+    "requirements": "Requirements",
+    "benefits": "Benefits",
+    "documents": "Documents to prepare",
+    "free": "Applying is 100% free. The agency never asks candidates for money.",
+    "sampleBanner": "This is a sample job to show how the website looks. You cannot apply to it.",
+    "sampleApply": "Sample job: the form is disabled. You can send an open application instead.",
+    "notFound": "This job does not exist or is no longer available.",
+    "openings": "Openings"
+  },
+  "apply": {
+    "eyebrow": "Application",
+    "titleJob": "Apply for this job",
+    "titleSpontaneous": "Open <em>application</em>",
+    "intro": "No account needed. Fill in the form, attach your CV, and an advisor will contact you if your profile is a match.",
+    "pageSubtitle": "Send your CV even if no job matches today: we will contact you as soon as a position opens in your field.",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone (WhatsApp preferred)",
+    "phonePlaceholder": "+216 …",
+    "governorate": "Governorate",
+    "governoratePlaceholder": "Choose…",
+    "abroad": "Outside Tunisia",
+    "profession": "Profession",
+    "professionPlaceholder": "Nurse, electrician, teacher…",
+    "experienceYears": "Years of experience",
+    "experienceOptions": {
+      "0-1": "Less than a year",
+      "1-3": "1 to 3 years",
+      "3-5": "3 to 5 years",
+      "5-10": "5 to 10 years",
+      "10+": "More than 10 years"
+    },
+    "qualifications": "Education level",
+    "qualificationOptions": {
+      "none": "No degree",
+      "training": "Vocational training",
+      "bac": "Baccalaureate",
+      "bts": "Higher technician diploma",
+      "licence": "Bachelor's degree",
+      "master": "Master's / Engineering degree",
+      "doctorate": "Doctorate"
+    },
+    "skills": "Skills and languages (optional)",
+    "skillsPlaceholder": "E.g. fluent English, driving licence, specialities…",
+    "cv": "Your CV",
+    "cvHelp": "PDF, Word, JPG or PNG, 5 MB maximum.",
+    "consent": "I agree that Alkwader Recruitment keeps my data and CV to process my application and offer me jobs, for up to 24 months. See the <link>privacy policy</link>.",
+    "submit": "Send my application",
+    "sending": "Sending…",
+    "required": "required",
+    "successTitle": "Application sent",
+    "successText": "Thank you! We have received your application. An advisor will contact you by phone or email if your profile is a match.",
+    "successAgain": "See other jobs",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Invalid email address.",
+      "phone": "Invalid phone number.",
+      "tooLong": "Text too long.",
+      "fileMissing": "Attach your CV.",
+      "fileType": "Format not accepted. Send a PDF, Word, JPG or PNG.",
+      "fileSize": "File too large (5 MB maximum).",
+      "consent": "You must agree in order to send your application.",
+      "form": "Some fields need fixing.",
+      "notConfigured": "Online applications are not open yet. Please contact us by WhatsApp or email in the meantime.",
+      "sampleJob": "This is a sample job: you cannot apply to it.",
+      "jobClosed": "This job is no longer available.",
+      "server": "Sending failed. Try again in a moment or contact us by WhatsApp."
+    }
+  }
+}

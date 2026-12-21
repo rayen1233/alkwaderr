@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Couleurs tirées du logo et de la maquette : bleu marine, rose, doré, sable. */
+@theme {
+  --color-navy-950: #071b31;
+  --color-navy-900: #0b2745;
+  --color-navy-800: #0f355d;
+  --color-navy-700: #174a7c;
+  --color-navy-100: #e1eaf3;
+  --color-navy-50: #f0f5f9;
+
+  --color-gold-700: #8a7428;
+  --color-gold-600: #a68f3a;
+  --color-gold-500: #c9a94e;
+  --color-gold-300: #e3d29a;
+  --color-gold-100: #f6efd9;
+
+  --color-rose-700: #a52a63;
+  --color-rose-600: #c2387a;
+  --color-rose-500: #d9478a;
+  --color-rose-200: #f4c6da;
+  --color-rose-100: #fae3ed;
+  --color-rose-50: #fdf2f7;
+
+  --color-sand-50: #fcfaf5;
+  --color-sand-100: #f6f1e6;
+  --color-sand-200: #ece4d2;
+
+  --color-ink: #13202c;
+  --color-muted: #5a6573;
+  --color-line: #e7e0d2;
+
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  /* Titres : Fraunces pour le latin, Noto Naskh pour l'arabe (repli automatique par caractère). */
+  --font-display: var(--font-fraunces), var(--font-naskh), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Mots mis en valeur dans les titres : italique coloré, comme sur la maquette.
+   L'arabe n'a pas d'italique : on garde seulement la couleur. */
+.title-em em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-rose-500);
+}
+.title-em-gold em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-gold-300);
+}
+:lang(ar) .title-em em,
+:lang(ar) .title-em-gold em {
+  font-style: normal;
+}
+
+/* Le marqueur par défaut de <summary> est masqué : on dessine le nôtre. */
+summary::-webkit-details-marker {
+  display: none;
+}
+summary {
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
