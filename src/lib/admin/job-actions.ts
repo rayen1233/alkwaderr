@@ -1,10 +1,13 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { refresh, updateTag } from "next/cache";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { imageKind } from "@/lib/images";
 import { isJobCategory } from "@/lib/jobs/types";
 import { searchCountries } from "@/lib/site";
+import { publishJobToSocial } from "@/lib/social/publish";
 import { assertStaff } from "./auth";
 import { jobStatuses, type JobStatus } from "./labels";
 
@@ -35,15 +38,6 @@ function failure(formData: FormData, error: string, fields: Record<string, strin
 }
 
 const MAX_POSTER_BYTES = 5 * 1024 * 1024;
-
-/** Reconnaît une image à ses premiers octets (on ne se fie pas au nom du fichier). */
-function imageKind(b: Uint8Array): { ext: string; mime: string } | null {
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { ext: "jpg", mime: "image/jpeg" };
-  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { ext: "png", mime: "image/png" };
-  const ascii = (from: number, to: number) => String.fromCharCode(...b.slice(from, to));
-  if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return { ext: "webp", mime: "image/webp" };
-  return null;
-}
 
 function str(formData: FormData, name: string) {
   const v = formData.get(name);
@@ -142,6 +136,7 @@ export async function saveJob(_prev: JobFormState, formData: FormData): Promise<
     positions,
     experience_min_years: experience,
     deadline: deadline || null,
+    social_caption: str(formData, "social_caption").slice(0, 2200) || null,
   };
 
   let savedId = id;
@@ -167,20 +162,39 @@ export async function saveJob(_prev: JobFormState, formData: FormData): Promise<
 
   const removePoster = formData.get("remove_poster") === "on";
   if (poster || removePoster) {
-    const { data: current } = await supabase.from("jobs").select("poster_path").eq("id", savedId).single();
+    const { data: current } = await supabase.from("jobs").select("poster_path, social_image_path").eq("id", savedId).single();
     let newPath: string | null = null;
+    let socialPath: string | null = null;
     if (poster) {
-      newPath = `${savedId}/${crypto.randomUUID()}.${poster.ext}`;
-      const { error } = await supabase.storage
-        .from("job-posters")
-        .upload(newPath, poster.bytes, { contentType: poster.mime, cacheControl: "31536000", upsert: false });
-      if (error) {
+      const base = `${savedId}/${crypto.randomUUID()}`;
+      newPath = `${base}.${poster.ext}`;
+      const social = await socialJpeg(poster.bytes);
+      socialPath = social ? `${base}-social.jpg` : null;
+      const uploads = await Promise.all([
+        supabase.storage
+          .from("job-posters")
+          .upload(newPath, poster.bytes, { contentType: poster.mime, cacheControl: "31536000", upsert: false }),
+        social && socialPath
+          ? supabase.storage
+              .from("job-posters")
+              .upload(socialPath, social, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false })
+          : Promise.resolve({ error: null }),
+      ]);
+      const failed = uploads.find((u) => u.error)?.error;
+      if (failed) {
         updateTag("jobs");
-        return failure(formData, `Offre enregistrée, mais l'affiche n'a pas pu être envoyée : ${error.message}`);
+        return failure(formData, `Offre enregistrée, mais l'affiche n'a pas pu être envoyée : ${failed.message}`);
       }
     }
-    await supabase.from("jobs").update({ poster_path: newPath }).eq("id", savedId);
-    if (current?.poster_path) await supabase.storage.from("job-posters").remove([current.poster_path]);
+    await supabase.from("jobs").update({ poster_path: newPath, social_image_path: socialPath }).eq("id", savedId);
+    const old = [current?.poster_path, current?.social_image_path].filter(Boolean) as string[];
+    if (old.length) await supabase.storage.from("job-posters").remove(old);
+  }
+
+  // Facebook et Instagram : publiés après la réponse, une seule fois par offre.
+  if (status === "published" && formData.get("share_social") === "on") {
+    const jobId = savedId;
+    after(() => publishJobToSocial(jobId));
   }
 
   updateTag("jobs"); // le site public affiche tout de suite la nouvelle version
@@ -192,10 +206,46 @@ export async function deleteJob(formData: FormData) {
   const id = str(formData, "id");
   const supabase = await createClient();
   // Seuls les brouillons se suppriment ; une offre publiée s'archive (on garde l'historique).
-  const { data, error } = await supabase.from("jobs").delete().eq("id", id).eq("status", "draft").select("poster_path");
+  const { data, error } = await supabase.from("jobs").delete().eq("id", id).eq("status", "draft").select("poster_path, social_image_path");
   if (error) throw new Error(error.message);
-  const paths = (data ?? []).map((j) => j.poster_path).filter(Boolean) as string[];
+  const paths = (data ?? []).flatMap((j) => [j.poster_path, j.social_image_path]).filter(Boolean) as string[];
   if (paths.length) await supabase.storage.from("job-posters").remove(paths);
   updateTag("jobs");
   redirect("/admin/jobs");
+}
+
+/** Relance la publication Facebook / Instagram d'une offre (réseaux en échec ou jamais publiés). */
+export async function retrySocial(formData: FormData) {
+  await assertStaff();
+  const id = str(formData, "id");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Offre invalide");
+  await publishJobToSocial(id, { retry: true });
+  refresh();
+}
+
+/**
+ * Image pour les réseaux : JPEG (seul format accepté par Instagram), 1080 px de large,
+ * proportions ramenées entre 4:5 et 1,91:1 en ajoutant des marges blanches si besoin.
+ */
+async function socialJpeg(bytes: Uint8Array): Promise<Buffer | null> {
+  try {
+    const sharp = (await import("sharp")).default;
+    const image = sharp(bytes).rotate();
+    const { width = 1080, height = 1350 } = await image.metadata();
+    const ratio = width / height;
+    const target =
+      ratio < 0.8
+        ? { width: 1080, height: 1350 }
+        : ratio > 1.91
+          ? { width: 1080, height: 566 }
+          : { width: 1080, height: Math.round(1080 / ratio) };
+    return await image
+      .resize({ ...target, fit: "contain", background: "#ffffff" })
+      .flatten({ background: "#ffffff" })
+      .jpeg({ quality: 88, mozjpeg: true })
+      .toBuffer();
+  } catch (e) {
+    console.error("Préparation de l'image pour les réseaux impossible :", e instanceof Error ? e.message : e);
+    return null;
+  }
 }

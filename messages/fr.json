@@ -826,5 +826,11 @@
   "ticker": {
     "title": "Dernières offres",
     "all": "Toutes les offres"
+  },
+  "clients": {
+    "eyebrow": "Nos clients",
+    "title": "Ils nous font confiance",
+    "text": "Hôpitaux, écoles, restauration, hôtellerie, sport et services : des employeurs de premier plan en Arabie saoudite et dans le Golfe recrutent leurs talents tunisiens avec nous.",
+    "employers": "Vous recrutez ? Travaillons ensemble"
   }
 }

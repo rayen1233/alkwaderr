@@ -63,7 +63,7 @@ export const formatDate = (iso: string) => dateOnly.format(new Date(iso));
 
 
 const regionFr = new Intl.DisplayNames(["fr"], { type: "region" });
-export const countryLabel = (code: string) => regionFr.of(code) ?? code;
+export const countryLabel = (code: string) => (code === "ZZ" ? "International (sans pays fixe)" : (regionFr.of(code) ?? code));
 
 export const categoryOptions = jobCategories.map((c) => ({ value: c, label: categoryLabel[c] ?? c }));
 export const countryOptions = searchCountries.map((c) => ({ value: c, label: countryLabel(c) }));

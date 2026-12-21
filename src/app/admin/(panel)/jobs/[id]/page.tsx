@@ -6,8 +6,10 @@ import { Suspense } from "react";
 import { ConfirmButton } from "@/components/admin/confirm-button";
 import { JobForm } from "@/components/admin/job-form";
 import { Badge, btn, PageTitle, Skeleton } from "@/components/admin/ui";
-import { deleteJob } from "@/lib/admin/job-actions";
-import { adminTitle, getJob, jobToDefaults } from "@/lib/admin/jobs";
+import { deleteJob, retrySocial } from "@/lib/admin/job-actions";
+import { adminTitle, getJob, getSocialPosts, jobToDefaults, type SocialPost } from "@/lib/admin/jobs";
+import { buildCaption } from "@/lib/social/caption";
+import { isFacebookConfigured, isInstagramConfigured } from "@/lib/social/meta";
 import { posterUrl } from "@/lib/jobs/types";
 import { categoryOptions, countryOptions, formatDateTime, jobStatusLabel, jobStatusTone } from "@/lib/admin/labels";
 
@@ -36,6 +38,13 @@ async function Editor({
   const job = await getJob(id);
   if (!job) notFound();
   const count = job.applications?.[0]?.count ?? 0;
+  const posts = await getSocialPosts(job.id);
+  const social = {
+    facebook: isFacebookConfigured(),
+    instagram: isInstagramConfigured(),
+    alreadyShared: posts.some((p) => p.status === "published" || p.status === "pending"),
+    suggestedCaption: buildCaption(job),
+  };
 
   return (
     <>
@@ -72,7 +81,70 @@ async function Editor({
         )}
       </div>
 
-      <JobForm id={job.id} posterUrl={posterUrl(job.poster_path)} defaults={jobToDefaults(job)} categories={categoryOptions} countries={countryOptions} />
+      {(posts.length > 0 || (job.status === "published" && (social.facebook || social.instagram))) && (
+        <SocialStatus jobId={job.id} posts={posts} published={job.status === "published"} />
+      )}
+
+      <JobForm id={job.id} social={social} posterUrl={posterUrl(job.poster_path)} defaults={jobToDefaults(job)} categories={categoryOptions} countries={countryOptions} />
     </>
+  );
+}
+
+const networkLabel = { facebook: "Facebook", instagram: "Instagram" } as const;
+const socialTone: Record<SocialPost["status"], string> = {
+  published: "bg-emerald-100 text-emerald-800",
+  pending: "bg-gold-100 text-gold-700",
+  failed: "bg-rose-100 text-rose-700",
+  skipped: "bg-sand-200 text-muted",
+};
+const socialLabel: Record<SocialPost["status"], string> = {
+  published: "Publiée",
+  pending: "Envoi en cours…",
+  failed: "Échec",
+  skipped: "Non publiée",
+};
+
+/** Où en est le partage de l'offre sur les réseaux, avec un bouton pour relancer. */
+function SocialStatus({ jobId, posts, published }: { jobId: string; posts: SocialPost[]; published: boolean }) {
+  const byNetwork = new Map(posts.map((p) => [p.network, p]));
+  const canRetry = published && (["facebook", "instagram"] as const).some((n) => byNetwork.get(n)?.status !== "published");
+  return (
+    <section className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-line sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-xl font-semibold text-navy-900">Partage sur les réseaux</h2>
+        {canRetry && (
+          <form action={retrySocial}>
+            <input type="hidden" name="id" value={jobId} />
+            <button type="submit" className={btn.secondary}>
+              {posts.length ? "Réessayer" : "Publier maintenant"}
+            </button>
+          </form>
+        )}
+      </div>
+      <ul className="mt-4 space-y-3">
+        {(["facebook", "instagram"] as const).map((network) => {
+          const post = byNetwork.get(network);
+          return (
+            <li key={network} className="flex flex-wrap items-start gap-3 text-sm">
+              <span className="w-24 font-semibold text-navy-900">{networkLabel[network]}</span>
+              {post ? (
+                <div className="min-w-0 flex-1">
+                  <Badge tone={socialTone[post.status]}>{socialLabel[post.status]}</Badge>
+                  {post.permalink && (
+                    <a href={post.permalink} target="_blank" rel="noopener noreferrer" className="ms-3 font-semibold text-navy-900 underline">
+                      Voir la publication
+                    </a>
+                  )}
+                  {post.error && <p className="mt-1 text-rose-700">{post.error}</p>}
+                  <p className="mt-0.5 text-xs text-muted">{formatDateTime(post.updated_at)}</p>
+                </div>
+              ) : (
+                <span className="text-muted">Pas encore publiée</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

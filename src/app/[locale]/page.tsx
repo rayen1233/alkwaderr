@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { ClientsSection } from "@/components/home/clients";
 import { Hero, SectorRibbon } from "@/components/home/hero";
 import { JobsTicker } from "@/components/home/jobs-ticker";
 import {
@@ -64,6 +65,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <SectorRibbon />
       <HumanTouch />
       <AboutBlock />
+      <ClientsSection />
       <JobsSection />
       <FieldsSection />
       <Destinations />

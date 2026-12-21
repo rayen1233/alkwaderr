@@ -8,7 +8,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     // Affiches des offres, servies par le stockage public de Supabase
-    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/job-posters/**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/job-posters/**" },
+      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/client-logos/**" },
+    ],
   },
   experimental: {
     // CV jusqu'à 5 Mo + champs du formulaire (1 Mo par défaut)

@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, Menu, Phone } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { TunisiaFlag } from "@/components/tunisia-flag";
 import { Link } from "@/i18n/navigation";
 import { navItems, site } from "@/lib/site";
 
@@ -62,6 +63,8 @@ export async function SiteHeader() {
           </nav>
 
           <div className="ms-auto flex items-center gap-3 xl:ms-0">
+            {/* Agence tunisienne : le drapeau à l'opposé du logo */}
+            <TunisiaFlag width={54} className="shrink-0 rounded-[4px] shadow-sm ring-1 ring-black/10" />
             <Link
               href="/jobs"
               className="hidden rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-rose-600 sm:inline-block"

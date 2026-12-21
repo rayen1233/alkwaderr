@@ -6,6 +6,7 @@ import { JobForm } from "@/components/admin/job-form";
 import { PageTitle, Skeleton } from "@/components/admin/ui";
 import { requireStaff } from "@/lib/admin/auth";
 import { categoryOptions, countryOptions } from "@/lib/admin/labels";
+import { isFacebookConfigured, isInstagramConfigured } from "@/lib/social/meta";
 
 export const metadata: Metadata = { title: "Nouvelle offre" };
 
@@ -26,5 +27,12 @@ export default function NewJobPage() {
 
 async function Form() {
   await requireStaff();
-  return <JobForm defaults={{ status: "draft" }} categories={categoryOptions} countries={countryOptions} />;
+  return (
+    <JobForm
+      defaults={{ status: "draft" }}
+      categories={categoryOptions}
+      countries={countryOptions}
+      social={{ facebook: isFacebookConfigured(), instagram: isInstagramConfigured(), alreadyShared: false, suggestedCaption: null }}
+    />
+  );
 }

@@ -1,6 +1,9 @@
 "use server";
 
+import { after } from "next/server";
 import { routing } from "@/i18n/routing";
+import { sendEmail, teamEmail } from "@/lib/email/send";
+import { messageReceived, teamNewMessage } from "@/lib/email/templates";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import type { ContactErrorCode, ContactField, ContactKind, ContactState } from "./state";
@@ -70,5 +73,26 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
     console.error("Enregistrement du message impossible :", error.message);
     return { status: "error", error: "server", attempt: Date.now(), fields: {}, values };
   }
+
+  // ── E-mails (après la réponse) : accusé de réception + notification à l'équipe ──
+  after(async () => {
+    await Promise.all([
+      sendEmail({ to: values.email, ...messageReceived({ locale, name: values.fullName, kind }) }),
+      sendEmail({
+        to: teamEmail(),
+        replyTo: values.email,
+        ...teamNewMessage({
+          kind,
+          name: values.fullName,
+          email: values.email,
+          phone: values.phone || null,
+          company: values.company || null,
+          country: values.country || null,
+          message: values.message,
+          locale,
+        }),
+      }),
+    ]);
+  });
   return { status: "success" };
 }

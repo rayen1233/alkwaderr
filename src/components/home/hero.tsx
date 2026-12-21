@@ -1,4 +1,5 @@
 import { ArrowRight, BadgeCheck, ShieldCheck } from "lucide-react";
+import { TunisiaFlag } from "@/components/tunisia-flag";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { JobSearchForm } from "@/components/jobs/search-form";
@@ -21,7 +22,8 @@ export async function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-14 pb-36 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-20 lg:pb-40">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-rose-600 shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-rose-600 shadow-sm">
+              <TunisiaFlag className="shrink-0 rounded-[2px] ring-1 ring-black/10" />
               {t("hero.route")}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-3 py-1 text-xs font-semibold text-white">

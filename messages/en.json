@@ -826,5 +826,11 @@
   "ticker": {
     "title": "Latest jobs",
     "all": "All jobs"
+  },
+  "clients": {
+    "eyebrow": "Our clients",
+    "title": "They trust us",
+    "text": "Hospitals, schools, food, hospitality, sports and services: leading employers in Saudi Arabia and the Gulf recruit their Tunisian talent with us.",
+    "employers": "Hiring? Let's work together"
   }
 }

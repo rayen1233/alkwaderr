@@ -33,4 +33,5 @@ export const navItems = [
 
 
 /** Pays proposés dans la recherche d'offres (codes ISO, noms via Intl). */
-export const searchCountries = ["SA", "AE", "QA", "KW", "OM", "BH", "LY", "CG", "DE", "FR", "CA"] as const;
+// « ZZ » : postes sans pays fixe (navires de croisière, missions internationales).
+export const searchCountries = ["SA", "AE", "QA", "KW", "OM", "BH", "LY", "CG", "DE", "FR", "CA", "ZZ"] as const;

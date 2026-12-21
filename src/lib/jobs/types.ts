@@ -127,7 +127,11 @@ export function posterUrl(path: string | null | undefined): string | null {
 }
 
 /** Nom du pays dans la langue de la page (Intl, sans dépendance). */
+/** Destination sans pays fixe (code « ZZ »), par exemple à bord de navires de croisière. */
+const international: Record<string, string> = { fr: "International", en: "International", ar: "دولي" };
+
 export function countryName(code: string, locale: string): string {
+  if (code.toUpperCase() === "ZZ") return international[locale] ?? international.fr;
   try {
     return new Intl.DisplayNames([locale], { type: "region" }).of(code.toUpperCase()) ?? code;
   } catch {

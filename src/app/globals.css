@@ -96,6 +96,10 @@ summary {
 [dir="rtl"] .ticker-track {
   animation-name: ticker-rtl;
 }
+/* Deuxième rangée de logos : sens inverse */
+.ticker-track.ticker-reverse {
+  animation-direction: reverse;
+}
 /* Pause pour lire ou cliquer */
 .ticker:hover .ticker-track,
 .ticker:focus-within .ticker-track {

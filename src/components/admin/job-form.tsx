@@ -27,9 +27,12 @@ export function JobForm({
   categories,
   countries,
   posterUrl,
+  social,
 }: {
   id?: string;
   posterUrl?: string | null;
+  /** Réseaux connectés, et publication déjà faite pour cette offre ? */
+  social: { facebook: boolean; instagram: boolean; alreadyShared: boolean; suggestedCaption: string | null };
   defaults: Record<string, string>;
   categories: Option[];
   countries: Option[];
@@ -191,6 +194,55 @@ export function JobForm({
               })}
             </fieldset>
           ))}
+        </div>
+      </section>
+
+      <section className="rounded-2xl bg-white p-5 ring-1 ring-line sm:p-6">
+        <h2 className="font-display text-xl font-semibold text-navy-900">Facebook et Instagram</h2>
+        {!social.facebook && !social.instagram ? (
+          <p className="mt-2 rounded-xl bg-gold-100/60 p-3 text-sm text-gold-700">
+            Les comptes Facebook et Instagram de l&apos;agence ne sont pas encore connectés au site. Une fois connectés, chaque
+            offre publiée y sera partagée automatiquement avec son affiche, son texte et son lien.
+          </p>
+        ) : (
+          <>
+            <label className="mt-4 flex items-start gap-3 text-sm text-ink">
+              <input
+                type="checkbox"
+                name="share_social"
+                defaultChecked={values === defaults ? !social.alreadyShared : v("share_social") === "on"}
+                disabled={social.alreadyShared}
+                className="mt-0.5 size-4 accent-navy-900"
+              />
+              <span>
+                <span className="font-semibold text-navy-900">
+                  {social.alreadyShared ? "Déjà partagée sur les réseaux" : "Partager l'offre dès qu'elle est publiée"}
+                </span>
+                <span className="block text-muted">
+                  Sur {[social.facebook && "la Page Facebook", social.instagram && "Instagram"].filter(Boolean).join(" et ")}, avec
+                  l&apos;affiche, le texte ci-dessous et le lien vers l&apos;offre. Instagram demande une affiche.
+                </span>
+              </span>
+            </label>
+          </>
+        )}
+        <div className="mt-4">
+          <label htmlFor="social_caption" className={fieldLabel}>
+            Texte de la publication
+          </label>
+          <textarea
+            id="social_caption"
+            name="social_caption"
+            rows={8}
+            defaultValue={v("social_caption")}
+            placeholder={social.suggestedCaption ?? "Laissez vide : le texte est préparé automatiquement en arabe et en français (titre, lieu, postes, lien, hashtags)."}
+            className={field}
+            {...aria("social_caption")}
+          />
+          <p className="mt-1 text-xs text-muted">
+            Laissez vide pour utiliser le texte automatique (affiché en gris ci-dessus). 2 200 caractères maximum.
+          </p>
+          {err("social_caption")}
         </div>
       </section>
 

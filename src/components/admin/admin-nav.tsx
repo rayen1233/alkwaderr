@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, ExternalLink, Inbox, LayoutDashboard, Users } from "lucide-react";
+import { Briefcase, Building2, ExternalLink, Inbox, LayoutDashboard, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -9,6 +9,7 @@ const items = [
   { href: "/admin/applications", label: "Candidatures", icon: Users },
   { href: "/admin/jobs", label: "Offres", icon: Briefcase },
   { href: "/admin/messages", label: "Messages", icon: Inbox },
+  { href: "/admin/clients", label: "Clients", icon: Building2 },
 ];
 
 /** Menu avec la page en cours mise en évidence. */

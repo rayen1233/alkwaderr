@@ -52,9 +52,29 @@ export function jobToDefaults(job: AdminJob): Record<string, string> {
     show_employer: job.show_employer ? "on" : "",
     featured: job.featured ? "on" : "",
     status: job.status,
+    social_caption: (job as AdminJob & { social_caption?: string | null }).social_caption ?? "",
   };
   for (const name of ["title", "description", "requirements", "benefits", "required_documents", "salary_text"] as const) {
     for (const l of ["fr", "ar", "en"] as const) d[`${name}_${l}`] = job[name]?.[l] ?? "";
   }
   return d;
+}
+
+export type SocialPost = {
+  network: "facebook" | "instagram";
+  status: "pending" | "published" | "failed" | "skipped";
+  permalink: string | null;
+  error: string | null;
+  updated_at: string;
+};
+
+/** État des publications Facebook / Instagram d'une offre. */
+export async function getSocialPosts(jobId: string): Promise<SocialPost[]> {
+  await assertStaff();
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("job_social_posts")
+    .select("network, status, permalink, error, updated_at")
+    .eq("job_id", jobId);
+  return (data ?? []) as SocialPost[];
 }
