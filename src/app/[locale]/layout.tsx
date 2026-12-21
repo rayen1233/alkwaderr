@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Sans_Arabic, Noto_Naskh_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -7,30 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { localeDirection, routing } from "@/i18n/routing";
 import { site } from "@/lib/site";
+import { fontVariables } from "../fonts";
 import "../globals.css";
-
-// Une seule famille pour l'arabe et l'alphabet latin : rendu homogène dans les 3 langues.
-const plex = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plex",
-  display: "swap",
-});
-
-// Titres, comme sur la maquette : serif avec italiques
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const naskh = Noto_Naskh_Arabic({
-  subsets: ["arabic"],
-  weight: ["500", "600", "700"],
-  variable: "--font-naskh",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -73,7 +50,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={localeDirection(locale)}
-      className={`${plex.variable} ${fraunces.variable} ${naskh.variable} h-full antialiased`}
+      className={`${fontVariables} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

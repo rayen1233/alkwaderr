@@ -419,7 +419,8 @@
     "sampleBanner": "Ceci est une offre d'exemple pour montrer la présentation du site. On ne peut pas y postuler.",
     "sampleApply": "Offre d'exemple : le formulaire est désactivé. Vous pouvez envoyer une candidature spontanée.",
     "notFound": "Cette offre n'existe pas ou n'est plus disponible.",
-    "openings": "Postes ouverts"
+    "openings": "Postes ouverts",
+    "posterAlt": "Affiche de l'offre : {title}"
   },
   "apply": {
     "eyebrow": "Candidature",
@@ -821,5 +822,9 @@
     "text": "L'adresse est peut-être erronée, ou la page a été déplacée. Revenez à l'accueil ou consultez nos offres.",
     "home": "Retour à l'accueil",
     "jobs": "Voir les offres"
+  },
+  "ticker": {
+    "title": "Dernières offres",
+    "all": "Toutes les offres"
   }
 }

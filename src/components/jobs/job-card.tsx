@@ -1,4 +1,5 @@
 import { ArrowRight, MapPin, Users } from "lucide-react";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 
 /** Données d'une carte d'offre, déjà traduites (utilisable côté serveur et navigateur). */
@@ -9,6 +10,8 @@ export type JobCardData = {
   categoryLabel: string;
   place: string;
   positionsLabel: string | null;
+  /** Affiche de l'offre (image publique), si l'équipe en a ajouté une. */
+  posterUrl?: string | null;
   isSample: boolean;
 };
 
@@ -34,6 +37,17 @@ export function JobCard({
 
   return (
     <article className={`group relative flex h-full flex-col rounded-3xl p-6 shadow-sm transition-shadow hover:shadow-lg ${card}`}>
+      {job.posterUrl && (
+        <div className="relative -mx-6 -mt-6 mb-5 aspect-[4/5] overflow-hidden rounded-t-3xl bg-sand-100">
+          <Image
+            src={job.posterUrl}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      )}
       <div className="flex items-center justify-between gap-3">
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${light ? "bg-rose-50 text-rose-600" : "bg-white/15 text-white"}`}>
           {job.categoryLabel}

@@ -42,6 +42,8 @@ export type JobRow = {
   deadline: string | null;
   featured: boolean;
   published_at: string | null;
+  /** Chemin de l'affiche dans le bucket public « job-posters ». */
+  poster_path?: string | null;
   /** Offre d'exemple affichée tant que la base n'est pas branchée. */
   is_sample?: boolean;
 };
@@ -66,6 +68,8 @@ export type Job = {
   deadline: string | null;
   featured: boolean;
   publishedAt: string | null;
+  /** Adresse publique de l'affiche de l'offre, s'il y en a une. */
+  posterUrl: string | null;
   isSample: boolean;
 };
 
@@ -110,8 +114,16 @@ export function localizeJob(row: JobRow, locale: string): Job {
     deadline: row.deadline,
     featured: row.featured,
     publishedAt: row.published_at,
+    posterUrl: posterUrl(row.poster_path),
     isSample: Boolean(row.is_sample),
   };
+}
+
+/** Adresse publique d'une affiche (bucket public « job-posters »). */
+export function posterUrl(path: string | null | undefined): string | null {
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!path || !base) return null;
+  return `${base}/storage/v1/object/public/job-posters/${path}`;
 }
 
 /** Nom du pays dans la langue de la page (Intl, sans dépendance). */

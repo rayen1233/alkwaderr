@@ -75,3 +75,41 @@ summary {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Bandeau défilant des offres (accueil) ---------- */
+@keyframes ticker-ltr {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ticker-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+.ticker {
+  overflow: hidden;
+}
+.ticker-track {
+  animation: ticker-ltr var(--ticker-duration, 60s) linear infinite;
+}
+[dir="rtl"] .ticker-track {
+  animation-name: ticker-rtl;
+}
+/* Pause pour lire ou cliquer */
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+/* Animations réduites : bandeau immobile, défilable à la main */
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    overflow-x: auto;
+  }
+  .ticker-track {
+    animation: none;
+  }
+  .ticker-track > ul[aria-hidden] {
+    display: none;
+  }
+}

@@ -6,7 +6,7 @@ import { sampleJobRows } from "./sample";
 import { type Job, type JobRow, localizeJob } from "./types";
 
 const columns =
-  "id, slug, category, title, description, requirements, benefits, required_documents, country_code, city, positions, experience_min_years, contract_type, salary_text, employer_name, show_employer, deadline, featured, published_at";
+  "id, slug, category, title, description, requirements, benefits, required_documents, country_code, city, positions, experience_min_years, contract_type, salary_text, employer_name, show_employer, deadline, featured, published_at, poster_path";
 
 /**
  * Offres publiées, mises en cache quelques minutes (tag « jobs » pour

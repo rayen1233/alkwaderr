@@ -13,6 +13,7 @@ import {
   Wallet,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -43,7 +44,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/jobs/[sl
     description: job.description.slice(0, 160),
     // Les offres d'exemple ne doivent pas apparaître dans Google
     robots: job.isSample ? { index: false, follow: true } : undefined,
-    openGraph: { title: `${job.title} · ${place}`, description: t("job.free") },
+    openGraph: {
+      title: `${job.title} · ${place}`,
+      description: t("job.free"),
+      // L'affiche sert d'aperçu quand l'offre est partagée (WhatsApp, Facebook…)
+      images: job.posterUrl ? [job.posterUrl] : undefined,
+    },
   };
 }
 
@@ -157,6 +163,19 @@ async function JobDetail({ params }: { params: PageProps<"/[locale]/jobs/[slug]"
         </div>
 
         <aside className="h-fit space-y-5 lg:sticky lg:top-32">
+          {job.posterUrl && (
+            <a href={job.posterUrl} target="_blank" rel="noopener" className="block overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+              <Image
+                src={job.posterUrl}
+                alt={t("job.posterAlt", { title: job.title })}
+                width={720}
+                height={900}
+                sizes="(min-width: 1024px) 360px, 100vw"
+                className="h-auto w-full"
+                priority
+              />
+            </a>
+          )}
           <dl className="divide-y divide-line rounded-3xl bg-white p-6 ring-1 ring-line">
             {facts.map(({ icon: Icon, label, value }) => (
               <div key={label} className="flex gap-4 py-4 first:pt-0 last:pb-0">

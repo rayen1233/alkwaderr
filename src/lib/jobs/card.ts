@@ -13,6 +13,7 @@ export async function toCards(jobs: Job[], locale: string): Promise<JobCardData[
     categoryLabel: t(`categories.${job.category}`),
     place: formatPlace(job.city, job.countryCode, locale),
     positionsLabel: job.positions ? t("job.positions", { count: job.positions }) : null,
+    posterUrl: job.posterUrl,
     isSample: job.isSample,
   }));
 }

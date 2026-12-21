@@ -419,7 +419,8 @@
     "sampleBanner": "This is a sample job to show how the website looks. You cannot apply to it.",
     "sampleApply": "Sample job: the form is disabled. You can send an open application instead.",
     "notFound": "This job does not exist or is no longer available.",
-    "openings": "Openings"
+    "openings": "Openings",
+    "posterAlt": "Job poster: {title}"
   },
   "apply": {
     "eyebrow": "Application",
@@ -821,5 +822,9 @@
     "text": "The address may be wrong, or the page has moved. Go back to the homepage or browse our jobs.",
     "home": "Back to homepage",
     "jobs": "See jobs"
+  },
+  "ticker": {
+    "title": "Latest jobs",
+    "all": "All jobs"
   }
 }

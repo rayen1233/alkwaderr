@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Hero, SectorRibbon } from "@/components/home/hero";
+import { JobsTicker } from "@/components/home/jobs-ticker";
 import {
   AboutBlock,
   Destinations,
@@ -59,6 +60,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, faqLd]).replace(/</g, "\\u003c") }}
       />
       <Hero />
+      <JobsTicker />
       <SectorRibbon />
       <HumanTouch />
       <AboutBlock />

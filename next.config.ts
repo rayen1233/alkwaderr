@@ -6,6 +6,10 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Affiches des offres, servies par le stockage public de Supabase
+    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/job-posters/**" }],
+  },
   experimental: {
     // CV jusqu'à 5 Mo + champs du formulaire (1 Mo par défaut)
     serverActions: { bodySizeLimit: "6mb" },
