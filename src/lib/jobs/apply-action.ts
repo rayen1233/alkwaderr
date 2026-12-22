@@ -1,14 +1,10 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { after } from "next/server";
 import { routing } from "@/i18n/routing";
 import { experienceKeys, governorateIds, qualificationKeys } from "@/lib/governorates";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { experienceLabel, governorateLabel } from "@/lib/admin/labels";
-import { sendEmail, teamEmail } from "@/lib/email/send";
-import { applicationReceived, teamNewApplication } from "@/lib/email/templates";
 import { getJobBySlug } from "./data";
 import { type ApplyErrorCode, type ApplyField, type ApplyState, MAX_CV_BYTES } from "./apply-state";
 
@@ -89,13 +85,11 @@ export async function submitApplication(_prev: ApplyState, formData: FormData): 
 
   // ── Offre visée (aucune = candidature spontanée) ──
   let jobId: string | null = null;
-  let jobTitle: string | null = null;
   if (jobSlug) {
     const job = await getJobBySlug(jobSlug, locale);
     if (!job) return { status: "error", error: "jobClosed", attempt: Date.now(), fields: {}, values };
     if (job.isSample) return { status: "error", error: "sampleJob", attempt: Date.now(), fields: {}, values };
     jobId = job.id;
-    jobTitle = job.title;
   }
 
   if (!isSupabaseConfigured({ requireSecret: true })) {
@@ -136,28 +130,6 @@ export async function submitApplication(_prev: ApplyState, formData: FormData): 
     return { status: "error", error: "server", attempt: Date.now(), fields: {}, values };
   }
 
-  // ── E-mails (après la réponse : le candidat n'attend pas) ──
-  const applicationId = insert.data.id as string;
-  after(async () => {
-    await Promise.all([
-      sendEmail({ to: values.email, ...applicationReceived({ locale, name: values.fullName, jobTitle }) }),
-      sendEmail({
-        to: teamEmail(),
-        replyTo: values.email,
-        ...teamNewApplication({
-          id: applicationId,
-          name: values.fullName,
-          profession: values.profession,
-          phone: values.phone,
-          email: values.email,
-          experience: experienceLabel[values.experienceYears] ?? values.experienceYears,
-          governorate: values.governorate ? governorateLabel(values.governorate) : null,
-          jobTitle,
-          locale,
-        }),
-      }),
-    ]);
-  });
-
+  // Aucun e-mail n'est envoyé à la réception d'une candidature : l'équipe la consulte dans l'admin.
   return { status: "success" };
 }

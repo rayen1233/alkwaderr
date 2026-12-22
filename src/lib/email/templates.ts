@@ -47,54 +47,9 @@ function build(locale: Locale, title: string, subject: string, paragraphs: strin
   return { subject, html: layout({ locale, title, paragraphs, button }), text: plain(title, paragraphs, button) };
 }
 
-/* ───────────── Pour le candidat / l'expéditeur (dans sa langue) ───────────── */
+/* ───────────── Pour l'expéditeur d'un message (dans sa langue) ───────────── */
 
 const whatsapp = `<a href="${site.whatsappHref}">${esc(site.phone)}</a>`;
-
-const candidateCopy = {
-  fr: {
-    subject: "Nous avons bien reçu votre candidature",
-    hello: (n: string) => `Bonjour ${n},`,
-    forJob: (t: string) => `Merci pour votre candidature à l'offre « ${t} ».`,
-    spontaneous: "Merci pour votre candidature spontanée.",
-    next: "Un conseiller étudie votre profil. Si celui-ci correspond à une offre, nous vous contacterons par téléphone ou WhatsApp.",
-    free: "<strong>Rappel : nos services sont gratuits pour les candidats.</strong> Alkwader ne vous demandera jamais de payer pour obtenir un emploi.",
-    questions: `Une question ? Écrivez-nous sur WhatsApp au ${whatsapp}.`,
-    button: "Voir les autres offres",
-  },
-  en: {
-    subject: "We have received your application",
-    hello: (n: string) => `Hello ${n},`,
-    forJob: (t: string) => `Thank you for applying to “${t}”.`,
-    spontaneous: "Thank you for your application.",
-    next: "An advisor is reviewing your profile. If it matches a job, we will contact you by phone or WhatsApp.",
-    free: "<strong>Reminder: our services are free for candidates.</strong> Alkwader will never ask you to pay to get a job.",
-    questions: `Any question? Message us on WhatsApp at ${whatsapp}.`,
-    button: "See other jobs",
-  },
-  ar: {
-    subject: "لقد استلمنا طلبك",
-    hello: (n: string) => `مرحباً ${n}،`,
-    forJob: (t: string) => `شكراً على تقديمك لعرض «${t}».`,
-    spontaneous: "شكراً على طلبك.",
-    next: "يدرس أحد مستشارينا ملفك، وسنتصل بك عبر الهاتف أو واتساب إذا كان ملفك مناسباً لأحد العروض.",
-    free: "<strong>تذكير: خدماتنا مجانية للمترشحين.</strong> لن تطلب منك كوادر أبداً دفع أي مبلغ مقابل الحصول على عمل.",
-    questions: `لديك سؤال؟ راسلنا عبر واتساب على الرقم <span dir="ltr">${whatsapp}</span>.`,
-    button: "اطّلع على العروض الأخرى",
-  },
-};
-
-export function applicationReceived(p: { locale: string; name: string; jobTitle: string | null }): Omit<Email, "to"> {
-  const l = asLocale(p.locale);
-  const c = candidateCopy[l];
-  return build(l, c.subject, `${c.subject} · Alkwader Recruitment`, [
-    esc(c.hello(p.name)),
-    esc(p.jobTitle ? c.forJob(p.jobTitle) : c.spontaneous),
-    esc(c.next),
-    c.free,
-    c.questions,
-  ], { label: c.button, href: `${siteUrl()}/${l}/jobs` });
-}
 
 const messageCopy = {
   fr: {
@@ -137,38 +92,6 @@ export function messageReceived(p: { locale: string; name: string; kind: "contac
 
 const row = (label: string, value: string | null | undefined) =>
   value ? `<strong>${esc(label)} :</strong> ${esc(value)}` : "";
-
-export function teamNewApplication(p: {
-  id: string;
-  name: string;
-  profession: string;
-  phone: string;
-  email: string;
-  experience: string;
-  governorate: string | null;
-  jobTitle: string | null;
-  locale: string;
-}): Omit<Email, "to"> {
-  const what = p.jobTitle ? `« ${p.jobTitle} »` : "candidature spontanée";
-  return build(
-    "fr",
-    "Nouvelle candidature",
-    `Nouvelle candidature : ${p.name} — ${p.profession} (${p.jobTitle ?? "spontanée"})`,
-    [
-      `${esc(p.name)} a postulé : ${esc(what)}.`,
-      [
-        row("Métier", p.profession),
-        row("Expérience", p.experience),
-        row("Gouvernorat", p.governorate),
-        row("Téléphone", p.phone),
-        row("E-mail", p.email),
-        row("Langue du site", p.locale),
-      ].filter(Boolean).join("<br>"),
-      "Le CV est disponible dans l'espace équipe (il n'est pas joint à cet e-mail, pour protéger les données du candidat).",
-    ],
-    { label: "Ouvrir la candidature", href: `${siteUrl()}/admin/applications/${p.id}` },
-  );
-}
 
 export function teamNewMessage(p: {
   kind: "contact" | "employer_request";
