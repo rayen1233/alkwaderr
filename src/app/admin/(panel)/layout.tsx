@@ -18,7 +18,7 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
         </div>
         <div className="mt-4 lg:mt-6">
           <Suspense fallback={<AdminNavLinks pathname="" />}>
-            <AdminNav />
+            <StaffNav />
           </Suspense>
         </div>
         <div className="mt-4 border-t border-white/10 pt-4 lg:mt-auto">
@@ -30,6 +30,11 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
       <main className="min-w-0 px-4 py-8 sm:px-8 lg:py-10">{children}</main>
     </div>
   );
+}
+
+async function StaffNav() {
+  const staff = await requireStaff();
+  return <AdminNav isAdmin={staff.role === "admin"} />;
 }
 
 async function CurrentStaff() {

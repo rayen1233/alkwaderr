@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, Building2, ExternalLink, Inbox, LayoutDashboard, Users } from "lucide-react";
+import { Briefcase, Building2, ExternalLink, Inbox, LayoutDashboard, ShieldCheck, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -12,16 +12,19 @@ const items = [
   { href: "/admin/clients", label: "Clients", icon: Building2 },
 ];
 
+/** Visible seulement des administrateurs. */
+const adminItems = [{ href: "/admin/team", label: "Équipe", icon: ShieldCheck, exact: false }];
+
 /** Menu avec la page en cours mise en évidence. */
-export function AdminNav() {
-  return <AdminNavLinks pathname={usePathname()} />;
+export function AdminNav({ isAdmin = false }: { isAdmin?: boolean }) {
+  return <AdminNavLinks pathname={usePathname()} isAdmin={isAdmin} />;
 }
 
 /** Même menu, sans page active : affiché le temps que l'adresse soit connue. */
-export function AdminNavLinks({ pathname }: { pathname: string }) {
+export function AdminNavLinks({ pathname, isAdmin = false }: { pathname: string; isAdmin?: boolean }) {
   return (
     <nav aria-label="Menu admin" className="flex gap-1 overflow-x-auto lg:flex-col">
-      {items.map(({ href, label, icon: Icon, exact }) => {
+      {(isAdmin ? [...items, ...adminItems] : items).map(({ href, label, icon: Icon, exact }) => {
         const active = exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
         return (
           <Link
